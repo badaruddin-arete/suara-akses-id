@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Pemeriksa aksesibilitas situs layanan publik berbasis pohon ARIA dan WCAG 2.2, dengan narasi pembaca layar berbahasa Indonesia.">
+<title>suara-akses-id · Pemeriksa aksesibilitas situs layanan publik</title>
+<link rel="stylesheet" href="gaya.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="lompat" href="#transkrip">Lompat ke transkrip</a>
+<header class="kepala">
+  <div class="lebar">
+    <p class="merek">suara-akses-id</p>
+    <h1>Pemeriksa aksesibilitas situs layanan publik berbasis pohon ARIA dan WCAG 2.2</h1>
+    <p class="pengantar">Pohon aksesibilitas halaman dibacakan baris demi baris dalam bahasa Indonesia. Baris yang diumumkan tanpa nama, label, atau keterangan ditandai, lengkap dengan kriteria WCAG 2.2 dan cara memperbaikinya.</p>
+  </div>
+</header>
+
+<main class="lebar">
+  <section class="pilih" aria-labelledby="judul-pilih">
+    <h2 id="judul-pilih">Pilih halaman</h2>
+    <fieldset class="pilihan">
+      <legend class="tersembunyi">Halaman yang diperiksa</legend>
+      <label class="opsi"><input type="radio" name="sumber" value="sebelum" checked> <span><strong>Layanan akta, sebelum perbaikan</strong><small>Contoh fiktif Kota Arunika</small></span></label>
+      <label class="opsi"><input type="radio" name="sumber" value="sesudah"> <span><strong>Layanan akta, sesudah perbaikan</strong><small>Halaman yang sama setelah diperbaiki</small></span></label>
+      <label class="opsi"><input type="radio" name="sumber" value="tempel"> <span><strong>Snapshot Anda sendiri</strong><small>Hasil <code>sai rekam</code> atau Playwright</small></span></label>
+    </fieldset>
+    <div id="panel-tempel" class="tempel" hidden>
+      <label for="snapshot">Tempel snapshot ARIA</label>
+      <textarea id="snapshot" rows="10" spellcheck="false" aria-describedby="petunjuk-tempel"></textarea>
+      <p id="petunjuk-tempel" class="petunjuk">Rekam dengan <code>npx sai rekam https://alamat-layanan --keluar halaman.aria.yaml</code>, lalu tempel isinya. Snapshot diperiksa di peramban ini dan tidak dikirim ke mana pun. Batas 1 MiB.</p>
+      <button type="button" id="tombol-periksa">Periksa snapshot</button>
+    </div>
+    <p id="galat" class="galat" role="alert" hidden></p>
+  </section>
+
+  <section class="ringkasan" aria-labelledby="judul-ringkasan">
+    <h2 id="judul-ringkasan">Ringkasan</h2>
+    <p id="sumber-halaman" class="sumber"></p>
+    <dl class="angka">
+      <div class="angka-kritis"><dt>Kritis</dt><dd id="jumlah-kritis">0</dd></div>
+      <div class="angka-serius"><dt>Serius</dt><dd id="jumlah-serius">0</dd></div>
+      <div class="angka-saran"><dt>Saran</dt><dd id="jumlah-saran">0</dd></div>
+    </dl>
+    <p id="kriteria-gagal" class="kriteria"></p>
+  </section>
+
+  <section id="transkrip" class="transkrip" aria-labelledby="judul-transkrip" tabindex="-1">
+    <div class="transkrip-kepala">
+      <h2 id="judul-transkrip">Transkrip pembaca layar</h2>
+      <div class="kendali">
+        <button type="button" id="tombol-dengar">Dengarkan</button>
+        <button type="button" id="tombol-henti" disabled>Berhenti</button>
+      </div>
+    </div>
+    <p id="status-suara" class="status-suara" aria-live="polite"></p>
+    <ol id="daftar-narasi" class="narasi"></ol>
+  </section>
+
+  <section class="temuan" aria-labelledby="judul-temuan">
+    <h2 id="judul-temuan">Temuan dan perbaikan</h2>
+    <div id="daftar-temuan"></div>
+  </section>
+
+  <section class="cara" aria-labelledby="judul-cara">
+    <h2 id="judul-cara">Cara kerjanya</h2>
+    <ol class="langkah">
+      <li><strong>Rekam.</strong> Playwright membuka halaman di Chromium dan membaca pohon aksesibilitasnya, yaitu struktur yang sama yang diterima pembaca layar dari peramban.</li>
+      <li><strong>Urai.</strong> Snapshot ARIA diurai menjadi pohon simpul: peran, nama, status, dan urutan baca.</li>
+      <li><strong>Periksa.</strong> Lima belas aturan memeriksa nama gambar, tombol, tautan, dan kolom isian, struktur judul, penanda wilayah, tabel, bahasa, serta judul halaman.</li>
+      <li><strong>Bacakan.</strong> Setiap simpul diumumkan dengan peran dan namanya, sehingga bagian yang diumumkan tanpa nama terdengar seperti yang dialami pengguna.</li>
+    </ol>
+    <p class="batas">Pemeriksaan otomatis hanya menjangkau sebagian kriteria WCAG. Kajian sistematis menunjukkan alat otomatis menemukan kurang dari 40 persen jenis masalah di situs web, dan alat pemeriksa umum mencakup sekitar seperenam kriteria WCAG. Halaman tanpa temuan belum tentu aksesibel; uji dengan pembaca layar dan libatkan pengguna penyandang disabilitas.</p>
+  </section>
+</main>
+
+<footer class="kaki">
+  <div class="lebar">
+    <p>Kode berlisensi Apache-2.0, dokumentasi dan contoh berlisensi CC BY 4.0. Huruf Atkinson Hyperlegible dari Braille Institute, berlisensi SIL OFL 1.1.</p>
+    <p><a href="https://github.com/badaruddin-arete/suara-akses-id">Kode sumber di GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

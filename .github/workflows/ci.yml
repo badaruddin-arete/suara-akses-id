@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  uji:
+    name: Uji (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Pasang dependensi dari berkas kunci
+        run: npm ci
+
+      - name: Pasang Chromium untuk Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Periksa gaya kode dan format
+        run: npm run lint
+
+      - name: Periksa tipe statis
+        run: npm run types
+
+      - name: Jalankan uji unit, uji properti, dan uji integrasi Chromium dengan gerbang cakupan 85 persen
+        run: npm test
+
+      - name: Uji asap CLI pada data contoh
+        shell: bash
+        run: |
+          node src/adapter/cli.ts aturan
+          node src/adapter/cli.ts periksa data/contoh/akta-sesudah.html
+          node src/adapter/cli.ts periksa data/contoh/akta-sebelum.aria.yaml --gagal-pada tidak --format sarif --keluar hasil.sarif
+          node src/adapter/cli.ts narasi data/contoh/akta-sebelum.aria.yaml
+
+      - name: Kirim cakupan ke Codecov
+        if: matrix.os == 'ubuntu-latest'
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          use_oidc: true
+          files: coverage/lcov.info
+          fail_ci_if_error: false

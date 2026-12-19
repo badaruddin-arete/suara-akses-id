@@ -1,0 +1,505 @@
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("huruf/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("huruf/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --tinta: #1c2430;
+  --tinta-lembut: #4a5563;
+  --kertas: #f4f6f7;
+  --putih: #ffffff;
+  --garis: #d3dae0;
+  --kritis: #b42318;
+  --kritis-latar: #fdeceb;
+  --serius: #7a5200;
+  --serius-latar: #fff1c9;
+  --saran: #1d5fa6;
+  --saran-latar: #e8f0fb;
+  --sorot: #12463a;
+  --sorot-latar: #dff3ec;
+  --fokus: #1d5fa6;
+  font-family: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--tinta);
+  background: var(--kertas);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.tempel[hidden],
+.galat[hidden] {
+  display: none;
+}
+
+.lebar {
+  width: min(70rem, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.tersembunyi {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lompat {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  padding: 0.5rem 1rem;
+  background: var(--tinta);
+  color: var(--putih);
+  z-index: 2;
+}
+
+.lompat:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--saran);
+  text-underline-offset: 0.2em;
+}
+
+code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.92em;
+}
+
+h1,
+h2 {
+  line-height: 1.15;
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.375rem;
+  margin-bottom: 0.75rem;
+}
+
+.kepala {
+  background: var(--tinta);
+  color: var(--putih);
+  padding: 3.5rem 0 3rem;
+}
+
+.merek {
+  margin: 0 0 1.25rem;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: #f6c8c3;
+}
+
+.kepala h1 {
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  max-width: 24ch;
+  letter-spacing: -0.01em;
+}
+
+.pengantar {
+  max-width: 60ch;
+  margin: 1.25rem 0 0;
+  font-size: 1.1875rem;
+  color: #dde3ea;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-areas:
+    "pilih ringkasan"
+    "transkrip transkrip"
+    "temuan temuan"
+    "cara cara";
+  gap: 2.5rem 3rem;
+  padding: 2.5rem 0 4rem;
+}
+
+.pilih {
+  grid-area: pilih;
+}
+
+.ringkasan {
+  grid-area: ringkasan;
+}
+
+.transkrip {
+  grid-area: transkrip;
+}
+
+.temuan {
+  grid-area: temuan;
+}
+
+.cara {
+  grid-area: cara;
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.opsi {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.75rem 1rem;
+  background: var(--putih);
+  border: 1px solid var(--garis);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.opsi:has(input:checked) {
+  border-color: var(--tinta);
+  box-shadow: inset 4px 0 0 var(--kritis);
+}
+
+.opsi input {
+  margin-top: 0.3rem;
+  accent-color: var(--kritis);
+}
+
+.opsi span {
+  display: grid;
+}
+
+.opsi small {
+  color: var(--tinta-lembut);
+  font-size: 0.9375rem;
+}
+
+.tempel {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.tempel label {
+  font-weight: 700;
+}
+
+textarea {
+  width: 100%;
+  font:
+    0.9rem / 1.45 ui-monospace,
+    "Cascadia Mono",
+    Consolas,
+    monospace;
+  padding: 0.75rem;
+  border: 1px solid var(--tinta-lembut);
+  border-radius: 6px;
+  background: var(--putih);
+  color: var(--tinta);
+}
+
+.petunjuk {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--tinta-lembut);
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.55rem 1.1rem;
+  border-radius: 6px;
+  border: 2px solid var(--tinta);
+  background: var(--tinta);
+  color: var(--putih);
+  cursor: pointer;
+  justify-self: start;
+}
+
+button:disabled {
+  background: transparent;
+  color: var(--tinta-lembut);
+  border-color: var(--garis);
+  cursor: not-allowed;
+}
+
+.galat {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--kritis);
+  background: var(--kritis-latar);
+}
+
+.sumber {
+  margin: 0 0 1rem;
+  color: var(--tinta-lembut);
+  overflow-wrap: anywhere;
+}
+
+.angka {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  border-top: 1px solid var(--garis);
+}
+
+.angka div {
+  padding: 0.75rem 0.5rem 0.5rem 0;
+}
+
+.angka dt {
+  font-size: 0.9375rem;
+  color: var(--tinta-lembut);
+}
+
+.angka dd {
+  margin: 0;
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.angka-kritis dd {
+  color: var(--kritis);
+}
+
+.angka-serius dd {
+  color: var(--serius);
+}
+
+.angka-saran dd {
+  color: var(--saran);
+}
+
+.kriteria {
+  margin: 0.75rem 0 0;
+  font-size: 0.9375rem;
+}
+
+.transkrip {
+  background: var(--putih);
+  border: 1px solid var(--garis);
+  border-radius: 10px;
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.transkrip:focus {
+  outline: none;
+}
+
+.transkrip-kepala {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.transkrip-kepala h2 {
+  margin: 0;
+}
+
+.kendali {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.status-suara {
+  min-height: 1.5em;
+  margin: 0.5rem 0 0.75rem;
+  color: var(--tinta-lembut);
+  font-size: 0.9375rem;
+}
+
+.narasi {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: baris;
+  font-size: 1.125rem;
+}
+
+.narasi li {
+  counter-increment: baris;
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  gap: 0.75rem;
+  padding: 0.3rem 0.75rem 0.3rem 0;
+  border-left: 4px solid transparent;
+}
+
+.narasi li::before {
+  content: counter(baris);
+  text-align: right;
+  color: var(--tinta-lembut);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+  padding-top: 0.2rem;
+}
+
+.narasi .teks {
+  padding-left: calc(var(--dalam, 0) * 1.25rem);
+}
+
+.narasi .tanda {
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  align-self: start;
+}
+
+.narasi li[data-tingkat="kritis"] {
+  border-left-color: var(--kritis);
+  background: var(--kritis-latar);
+}
+
+.narasi li[data-tingkat="kritis"] .tanda {
+  color: var(--kritis);
+}
+
+.narasi li[data-tingkat="serius"] {
+  border-left-color: var(--serius);
+  background: var(--serius-latar);
+}
+
+.narasi li[data-tingkat="serius"] .tanda {
+  color: var(--serius);
+}
+
+.narasi li[data-tingkat="saran"] {
+  border-left-color: var(--saran);
+  background: var(--saran-latar);
+}
+
+.narasi li[data-tingkat="saran"] .tanda {
+  color: var(--saran);
+}
+
+.narasi li[aria-current="true"] {
+  border-left-color: var(--sorot);
+  background: var(--sorot-latar);
+  font-weight: 700;
+}
+
+.kelompok {
+  margin-bottom: 1.75rem;
+}
+
+.kelompok h3 {
+  font-size: 1.125rem;
+  margin: 0 0 0.5rem;
+}
+
+.butir-temuan {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.butir-temuan li {
+  background: var(--putih);
+  border: 1px solid var(--garis);
+  border-left: 4px solid var(--tingkat, var(--garis));
+  border-radius: 6px;
+  padding: 0.9rem 1.1rem;
+}
+
+.butir-temuan p {
+  margin: 0.25rem 0 0;
+  max-width: 75ch;
+}
+
+.butir-temuan .lokasi {
+  color: var(--tinta-lembut);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.kosong {
+  padding: 1rem 1.25rem;
+  background: var(--sorot-latar);
+  border-left: 4px solid var(--sorot);
+  max-width: 75ch;
+}
+
+.langkah {
+  margin: 0;
+  padding-left: 1.5rem;
+  display: grid;
+  gap: 0.6rem;
+  max-width: 75ch;
+}
+
+.batas {
+  max-width: 75ch;
+  margin: 1.25rem 0 0;
+  color: var(--tinta-lembut);
+}
+
+.kaki {
+  border-top: 1px solid var(--garis);
+  padding: 1.5rem 0 2.5rem;
+  font-size: 0.9375rem;
+  color: var(--tinta-lembut);
+}
+
+.kaki p {
+  margin: 0.25rem 0;
+}
+
+@media (max-width: 52rem) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "pilih" "ringkasan" "transkrip" "temuan" "cara";
+  }
+
+  .transkrip {
+    padding: 1rem;
+  }
+
+  .narasi li {
+    grid-template-columns: 2rem 1fr;
+  }
+
+  .narasi .tanda {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .narasi li {
+    transition: background-color 120ms ease-out;
+  }
+}
