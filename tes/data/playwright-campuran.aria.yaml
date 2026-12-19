@@ -1,0 +1,57 @@
+- 'heading "Judul: \"kutip\" & ''apos'' #tag" [level=2]'
+- 'button "Kirim: sekarang"'
+- link "- mulai dengan strip":
+  - /url: /a?x=1&y=2
+- link "123":
+  - /url: /b
+- link "true":
+  - /url: /c
+- link "yes":
+  - /url: /d
+- paragraph: "Paragraf biasa dengan: titik dua"
+- paragraph: Teks "kutip" saja
+- checkbox "Setuju" [checked]
+- checkbox "Tidak"
+- group: Ringkasan isi
+- button "T" [expanded] [pressed=mixed]
+- radio "R" [disabled]
+- combobox "Pilih":
+  - option "A"
+  - option "B" [selected]
+- table:
+  - rowgroup:
+    - row "Nama Syarat":
+      - columnheader "Nama"
+      - columnheader "Syarat"
+    - row "KTP KK":
+      - cell "KTP"
+      - cell "KK"
+- table:
+  - rowgroup:
+    - row "a b":
+      - cell "a"
+      - cell "b"
+    - row "c d":
+      - cell "c"
+      - cell "d"
+- navigation "Utama":
+  - link "x":
+    - /url: /
+- navigation:
+  - link "y":
+    - /url: /
+- img "IMG_2031.jpg"
+- img "Ikon"
+- paragraph: baris baru tebal sambung
+- heading [level=1]
+- textbox "Pesan": isi awal
+- textbox "Nama": nilai
+- link "Ünïcödé ✓ — em":
+  - /url: /e
+- region "Info": r
+- list:
+  - listitem:
+    - link "Satu":
+      - /url: /f
+  - listitem: "Dua: dua"
+- progressbar

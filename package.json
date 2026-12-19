@@ -1,0 +1,51 @@
+{
+  "name": "suara-akses-id",
+  "version": "1.0.0",
+  "description": "Pemeriksa aksesibilitas situs layanan publik dari pohon aksesibilitas ARIA: temuan berpeta WCAG 2.2 dan narasi pembaca layar berbahasa Indonesia.",
+  "license": "Apache-2.0",
+  "author": "M. Badaruddin (https://orcid.org/0009-0003-4546-5522)",
+  "homepage": "https://badaruddin-arete.github.io/suara-akses-id/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/badaruddin-arete/suara-akses-id.git"
+  },
+  "keywords": [
+    "aksesibilitas",
+    "WCAG",
+    "ARIA",
+    "pembaca layar",
+    "layanan publik",
+    "Playwright"
+  ],
+  "type": "module",
+  "private": true,
+  "bin": {
+    "sai": "src/adapter/cli.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "sai": "node src/adapter/cli.ts",
+    "lint": "biome ci .",
+    "format": "biome format --write .",
+    "types": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --coverage",
+    "situs": "node alat/bangun-situs.ts",
+    "contoh": "node src/adapter/cli.ts rekam data/contoh/akta-sebelum.html --keluar data/contoh/akta-sebelum.aria.yaml && node src/adapter/cli.ts rekam data/contoh/akta-sesudah.html --keluar data/contoh/akta-sesudah.aria.yaml",
+    "cek": "npm run lint && npm run types && npm run test"
+  },
+  "dependencies": {
+    "playwright": "1.66.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@types/node": "22.20.8",
+    "@vitest/coverage-v8": "5.1.2",
+    "esbuild": "0.28.2",
+    "fast-check": "5.0.1",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}
