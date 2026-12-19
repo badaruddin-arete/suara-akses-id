@@ -1,0 +1,48 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "suara-akses-id",
+  "description": "Pemeriksa aksesibilitas situs layanan publik dari pohon aksesibilitas ARIA yang direkam Playwright: lima belas aturan berpeta WCAG 2.2, narasi pembaca layar berbahasa Indonesia, dan laporan teks, Markdown, JSON, serta SARIF 2.1.0.",
+  "version": "1.0.0",
+  "dateCreated": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "license": ["https://spdx.org/licenses/Apache-2.0", "https://spdx.org/licenses/CC-BY-4.0"],
+  "codeRepository": "https://github.com/badaruddin-arete/suara-akses-id",
+  "url": "https://badaruddin-arete.github.io/suara-akses-id/",
+  "issueTracker": "https://github.com/badaruddin-arete/suara-akses-id/issues",
+  "programmingLanguage": ["TypeScript"],
+  "runtimePlatform": ["Node.js 22.18+"],
+  "operatingSystem": ["Windows", "Linux", "macOS"],
+  "softwareRequirements": ["Playwright 1.66 (Chromium)"],
+  "keywords": [
+    "aksesibilitas web",
+    "WCAG 2.2",
+    "WAI-ARIA",
+    "pembaca layar",
+    "layanan publik",
+    "Playwright"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0003-4546-5522",
+      "identifier": "https://orcid.org/0009-0003-4546-5522",
+      "givenName": "M.",
+      "familyName": "Badaruddin",
+      "alternateName": "badaruddin-arete"
+    }
+  ],
+  "copyrightHolder": {
+    "@type": "Person",
+    "@id": "https://orcid.org/0009-0003-4546-5522"
+  },
+  "copyrightYear": 2026,
+  "developmentStatus": "active",
+  "referencePublication": [
+    "https://doi.org/10.1080/10447310709336964",
+    "https://doi.org/10.5753/jis.2021.1778",
+    "https://doi.org/10.1007/s10209-025-01263-x",
+    "https://doi.org/10.1007/s10209-021-00861-9",
+    "https://doi.org/10.1145/3614321.3614343"
+  ]
+}
