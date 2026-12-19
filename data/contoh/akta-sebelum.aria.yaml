@@ -1,0 +1,51 @@
+# sumber: "data/contoh/akta-sebelum.html"
+# bahasa: null
+# judul: ""
+# direkam: "2026-12-19T07:35:01.321Z"
+- banner:
+  - img
+  - text: Dinas Kependudukan Kota Arunika
+  - navigation:
+    - link "Beranda":
+      - /url: /
+    - link "Layanan":
+      - /url: /layanan
+    - link "Kontak":
+      - /url: /kontak
+  - navigation:
+    - link "ID":
+      - /url: /id
+    - link "EN":
+      - /url: /en
+- heading "Layanan Akta Kelahiran" [level=2]
+- img "IMG_2031.jpg"
+- heading "Persyaratan" [level=4]
+- table:
+  - rowgroup:
+    - row "Dokumen Keterangan":
+      - cell "Dokumen"
+      - cell "Keterangan"
+    - row "Surat keterangan lahir Dari bidan atau rumah sakit":
+      - cell "Surat keterangan lahir"
+      - cell "Dari bidan atau rumah sakit"
+    - row "Kartu Keluarga Asli dan fotokopi":
+      - cell "Kartu Keluarga"
+      - cell "Asli dan fotokopi"
+- paragraph:
+  - text: Formulir F-2.01 dapat diunduh
+  - link "di sini":
+    - /url: /berkas/f-201.pdf
+  - text: .
+- heading "Cek status permohonan" [level=4]
+- textbox "Nomor permohonan"
+- text: Surel pemohon
+- textbox
+- button
+- paragraph:
+  - link "Selengkapnya":
+    - /url: /layanan/akta
+  - text: ·
+  - link "Selengkapnya":
+    - /url: /layanan/kia
+- heading [level=3]
+- contentinfo: © 2026 Kota Arunika (contoh fiktif)

@@ -1,0 +1,20 @@
+suara-akses-id
+Copyright 2026 M. Badaruddin
+
+Produk ini dikembangkan oleh M. Badaruddin (https://github.com/badaruddin-arete,
+ORCID https://orcid.org/0009-0003-4546-5522).
+
+Kode sumber dilisensikan di bawah Apache License, Version 2.0 (berkas LICENSE).
+Dokumentasi, halaman contoh, snapshot rekaman, dan diagram dilisensikan di
+bawah Creative Commons Attribution 4.0 International (berkas LICENSE-CONTENT).
+
+Pengurai snapshot ARIA di src/inti/urai.ts ditulis sendiri berdasarkan format
+keluaran Locator.ariaSnapshot() Playwright. Tidak ada kode Playwright yang
+disalin ke dalam repositori ini.
+
+Playwright (Apache-2.0, Microsoft Corporation) dipakai sebagai dependensi waktu
+jalan untuk membuka halaman. Huruf Atkinson Hyperlegible (SIL Open Font License
+1.1, Braille Institute of America) disertakan pada situs yang dibangun. Alat
+pengembangan pihak ketiga (TypeScript, Biome, Vitest, esbuild, fast-check)
+tidak didistribusikan di dalam repositori ini. Setiap komponen tetap tunduk
+pada lisensinya masing-masing.

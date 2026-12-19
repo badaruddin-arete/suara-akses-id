@@ -1,0 +1,52 @@
+# sumber: "data/contoh/akta-sesudah.html"
+# bahasa: "id"
+# judul: "Layanan Akta Kelahiran · Dinas Kependudukan Kota Arunika"
+# direkam: "2026-12-19T07:35:01.949Z"
+- banner:
+  - img "Lambang Kota Arunika"
+  - paragraph: Dinas Kependudukan Kota Arunika
+  - navigation "Menu utama":
+    - link "Beranda":
+      - /url: /
+    - link "Layanan":
+      - /url: /layanan
+    - link "Kontak":
+      - /url: /kontak
+  - navigation "Pilihan bahasa":
+    - link "Bahasa Indonesia":
+      - /url: /id
+    - link "English":
+      - /url: /en
+- main:
+  - heading "Layanan Akta Kelahiran" [level=1]
+  - 'img "Alur pengajuan: isi formulir, unggah dokumen, verifikasi petugas, akta terbit"'
+  - heading "Persyaratan" [level=2]
+  - table "Dokumen yang dibawa saat pengajuan":
+    - caption: Dokumen yang dibawa saat pengajuan
+    - rowgroup:
+      - row "Dokumen Keterangan":
+        - columnheader "Dokumen"
+        - columnheader "Keterangan"
+      - row "Surat keterangan lahir Dari bidan atau rumah sakit":
+        - cell "Surat keterangan lahir"
+        - cell "Dari bidan atau rumah sakit"
+      - row "Kartu Keluarga Asli dan fotokopi":
+        - cell "Kartu Keluarga"
+        - cell "Asli dan fotokopi"
+  - paragraph:
+    - link "Unduh formulir F-2.01 (PDF, 120 KB)":
+      - /url: /berkas/f-201.pdf
+  - heading "Cek status permohonan" [level=2]
+  - form "Cek status permohonan":
+    - text: Nomor permohonan
+    - textbox "Nomor permohonan"
+    - text: Surel pemohon
+    - textbox "Surel pemohon"
+    - button "Cek status"
+  - paragraph:
+    - link "Panduan lengkap akta kelahiran":
+      - /url: /layanan/akta
+    - text: ·
+    - link "Panduan Kartu Identitas Anak":
+      - /url: /layanan/kia
+- contentinfo: © 2026 Kota Arunika (contoh fiktif)
