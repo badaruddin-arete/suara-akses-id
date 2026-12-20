@@ -27,6 +27,7 @@ authors:
     orcid: "https://orcid.org/0009-0003-4546-5522"
 repository-code: "https://github.com/badaruddin-arete/suara-akses-id"
 url: "https://badaruddin-arete.github.io/suara-akses-id/"
+doi: "10.5281/zenodo.25438061"
 license: Apache-2.0
 version: 1.0.0
 date-released: "2026-12-20"

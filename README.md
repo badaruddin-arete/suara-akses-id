@@ -6,6 +6,7 @@
 [![Kode: Apache-2.0](https://img.shields.io/badge/kode-Apache--2.0-blue.svg)](LICENSE)
 [![Konten: CC BY 4.0](https://img.shields.io/badge/konten-CC%20BY%204.0-lightgrey.svg)](LICENSE-CONTENT)
 [![TypeScript + Playwright](https://img.shields.io/badge/TypeScript-Playwright%201.66-3178C6.svg?logo=typescript&logoColor=white)](package.json)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25438061.svg)](https://doi.org/10.5281/zenodo.25438061)
 [![Notion: pelacak riset](https://img.shields.io/badge/Notion-pelacak%20riset-000000?logo=notion&logoColor=white)](https://salt-pisces-192.notion.site/43b95901f671813ab5a5e4ee49f6d408)
 
 Pemeriksa aksesibilitas untuk situs layanan publik yang membaca halaman dari sisi pengguna pembaca layar. `suara-akses-id` merekam pohon aksesibilitas halaman dengan Playwright, memeriksanya dengan lima belas aturan yang berpeta ke WCAG 2.2, lalu membacakannya sebagai narasi berbahasa Indonesia. Tombol tanpa nama tidak hanya tercatat sebagai galat; ia terdengar sebagai "Tombol tanpa nama", seperti yang didengar pengguna pembaca layar.
@@ -219,6 +220,8 @@ Peramban dijalankan dalam konteks baru tanpa penyimpanan permanen, _service work
 ## Sitasi
 
 Metadata sitasi tersedia di [CITATION.cff](CITATION.cff) dan [codemeta.json](codemeta.json). Penulis: M. Badaruddin ([ORCID 0009-0003-4546-5522](https://orcid.org/0009-0003-4546-5522)).
+
+DOI Zenodo untuk seluruh versi: [10.5281/zenodo.25438061](https://doi.org/10.5281/zenodo.25438061). DOI arsip versi 1.0.0: [10.5281/zenodo.25438062](https://doi.org/10.5281/zenodo.25438062). Tombol **Cite this repository** di GitHub memakai metadata yang sama.
 
 ## Lisensi
 
