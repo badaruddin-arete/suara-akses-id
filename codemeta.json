@@ -5,7 +5,7 @@
   "description": "Pemeriksa aksesibilitas situs layanan publik dari pohon aksesibilitas ARIA yang direkam Playwright: lima belas aturan berpeta WCAG 2.2, narasi pembaca layar berbahasa Indonesia, dan laporan teks, Markdown, JSON, serta SARIF 2.1.0.",
   "version": "1.0.0",
   "dateCreated": "2026-12-19",
-  "dateModified": "2026-12-19",
+  "dateModified": "2026-12-20",
   "license": ["https://spdx.org/licenses/Apache-2.0", "https://spdx.org/licenses/CC-BY-4.0"],
   "codeRepository": "https://github.com/badaruddin-arete/suara-akses-id",
   "url": "https://badaruddin-arete.github.io/suara-akses-id/",
